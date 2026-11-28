@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="kn"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/local.css">
+<style>
+:root{--maroon:#8e2a2a;--blue:#2c3a8c;--green:#2f5a34;--gold:#b8893a;--cream:#f4efdc}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1b3524}
+body{font-family:"Noto Serif Kannada","Tiro Kannada",serif;color:var(--maroon)}
+#stage{position:absolute;inset:0;overflow:hidden}
+/* card */
+.card{position:absolute;inset:0;background:#eae5cf;overflow:hidden}
+.bg{position:absolute;inset:0;background:
+ linear-gradient(45deg,transparent 48.8%,#c9b988 49%,#c9b988 51%,transparent 51.2%) 0 0/96px 96px,
+ linear-gradient(-45deg,transparent 48.8%,#c9b988 49%,#c9b988 51%,transparent 51.2%) 0 0/96px 96px,
+ radial-gradient(circle at 48px 48px,#ffffff90 0 15px,transparent 17px) 0 0/96px 96px,#eae5cf}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(at 50% 48%,#fff7e6f0 0,#fff4dcd9 45%,#f3ead0aa 100%)}
+.glow{position:absolute;left:50%;top:50%;width:1400px;height:1400px;margin:-700px;border-radius:50%;
+ background:radial-gradient(circle,#ffd98055 0,#ffd98000 60%)}
+.border{position:absolute;inset:18px;border:5px solid var(--green);z-index:3}
+.border::before{content:"";position:absolute;inset:9px;border:2px solid var(--gold)}
+.border::after{content:"";position:absolute;inset:20px;border:10px double #8aa066;opacity:.55}
+.pattern{position:absolute;left:36px;right:36px;height:24px;z-index:3;opacity:.75;
+ background:repeating-linear-gradient(90deg,var(--green) 0 18px,transparent 18px 27px,var(--gold) 27px 31px,transparent 31px 40px)}
+.pattern.t{top:36px}.pattern.b{bottom:36px}
+.garland{position:absolute;top:-40px;bottom:-40px;width:40px;z-index:5;
+ background:radial-gradient(circle,#e07c00 0 8px,#ffb81c 10px 16px,transparent 18px) 0 0/40px 44px;
+ filter:drop-shadow(0 2px 2px #0004)}
+.garland.l{left:2px}.garland.r{right:2px}
+.leaf{position:absolute;top:70px;width:340px;height:520px;z-index:4;transform-origin:0 0}
+.leaf.l{left:-30px;transform-origin:0 0}.leaf.r{right:-30px;transform-origin:50% 0}
+.toran{position:absolute;top:0;left:0;right:0;height:120px;z-index:6}
+/* content */
+.scene{position:absolute;left:80px;right:80px;top:0;bottom:0;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;z-index:7}
+.it{opacity:0;will-change:transform,opacity}
+.inv{font-size:60px;font-weight:700;line-height:2.1;color:var(--maroon)}
+.lbl{font-family:"Cormorant Garamond",serif;font-size:42px;letter-spacing:12px;color:var(--gold);font-weight:600;text-transform:uppercase}
+.dear{font-size:86px;font-weight:800;color:var(--maroon);margin-bottom:40px}
+.panch{font-size:60px;font-weight:700;color:var(--blue);line-height:1.9}
+.panch b{color:var(--maroon);font-weight:800}
+.bigdate{font-family:"Cormorant Garamond",serif;font-size:190px;font-weight:600;color:var(--maroon);letter-spacing:4px;line-height:1.1}
+.day{font-size:96px;font-weight:800;color:var(--blue);margin-top:10px}
+.time{font-size:72px;font-weight:700;color:var(--maroon);margin-top:50px}
+.time b{font-family:"Cormorant Garamond",serif;font-size:150px;display:block;line-height:1.1;color:var(--green)}
+.muh{font-size:62px;font-weight:700;color:var(--blue);margin-top:14px}
+.intro{font-size:70px;font-weight:700;color:var(--blue);line-height:1.8}
+.name{font-family:"Tiro Kannada","Noto Serif Kannada",serif;font-size:190px;line-height:1.45;margin-top:20px;white-space:nowrap;
+ background:linear-gradient(#b0332f,#6f1717);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 4px 0 #fff8)}
+.shine{position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#fff8 50%,transparent 60%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:300% 100%}
+.orn{width:440px;height:40px;color:var(--gold);margin:16px 0}
+.gp{font-size:124px;font-weight:800;color:var(--green)}
+.satya{font-size:76px;font-weight:800;color:var(--maroon);margin-top:20px}
+.guru{font-size:62px;font-weight:700;color:var(--blue);line-height:1.9;margin-top:40px}
+.appeal{font-size:62px;font-weight:700;color:var(--blue);line-height:2}
+.appeal em{display:block;font-style:normal;color:var(--maroon);font-size:66px;margin-top:40px}
+.hosts{font-size:84px;font-weight:800;color:var(--maroon);line-height:1.6}
+.addr{font-size:64px;font-weight:700;color:var(--blue);margin-top:30px;line-height:1.8}
+.phone{font-family:"Cormorant Garamond",serif;font-size:100px;font-weight:600;color:var(--green);letter-spacing:4px}
+.cow{width:320px;image-rendering:auto;border-radius:12px;box-shadow:0 8px 30px #0003;margin-bottom:50px}
+.bandhu{font-size:66px;font-weight:800;color:var(--green)}
+.quote{font-family:"Tiro Kannada",serif;font-size:86px;color:var(--maroon);line-height:1.6;margin-top:40px}
+.bless{font-size:50px;font-weight:700;color:var(--blue);margin-top:60px}
+.diya{font-size:180px;line-height:1;filter:drop-shadow(0 0 30px #ffb81c)}
+/* entrance */
+.door{position:absolute;top:0;bottom:0;width:50%;z-index:20;
+ background:repeating-linear-gradient(0deg,#1d3a27 0 54px,#163020 54px 58px),#1d3a27;box-shadow:inset 0 0 120px #0008}
+.door.l{left:0;transform-origin:left center;border-right:4px solid #b8893a}
+.door.r{right:0;transform-origin:right center;border-left:4px solid #b8893a}
+.door .k{position:absolute;top:50%;width:46px;height:46px;border-radius:50%;margin-top:-23px;
+ background:radial-gradient(circle at 35% 35%,#ffe9a8,#b8893a 60%,#6e4f1c)}
+.door.l .k{right:40px}.door.r .k{left:40px}
+.welcome{position:absolute;inset:0;z-index:21;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f3dc9a}
+.welcome .s{font-size:44px;font-weight:700;letter-spacing:8px;margin-top:20px}
+.welcome h2{font-family:"Tiro Kannada",serif;font-weight:400;font-size:190px;line-height:1.5;color:#fff1c8;text-shadow:0 0 40px #ffcf6a66}
+.welcome p{font-size:46px;font-weight:600}
+.welcome .d{font-family:"Cormorant Garamond",serif;font-size:66px;font-weight:600;letter-spacing:6px;margin-top:30px}
+.flash{position:absolute;inset:0;z-index:19;background:radial-gradient(circle,#fff6d8 0,#ffe7a0aa 30%,transparent 70%);opacity:0}
+.petal{position:absolute;width:30px;height:22px;border-radius:50% 0 50% 0;z-index:8;opacity:.85}
+.mand{position:absolute;left:50%;bottom:-430px;width:900px;height:900px;z-index:2;opacity:.33}
+.fade{position:absolute;inset:0;background:#000;z-index:50;opacity:0}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="banana" viewBox="0 0 150 230"><g>
+<path d="M0 20 C60 0 120 40 140 120 C100 100 50 80 0 60Z" fill="#4f7d35"/><path d="M0 20 C60 0 120 40 140 120" fill="none" stroke="#2f5a26" stroke-width="2"/>
+<path d="M0 62 C50 85 100 110 132 150 C96 150 40 128 0 100Z" fill="#6a9a45"/><path d="M0 62 C50 85 100 110 132 150" fill="none" stroke="#2f5a26" stroke-width="2"/>
+<path d="M0 104 C40 130 82 160 112 205 C80 202 36 176 0 146Z" fill="#3f6e2e"/><path d="M0 104 C40 130 82 160 112 205" fill="none" stroke="#2f5a26" stroke-width="2"/>
+<path d="M0 -4 C50 0 90 30 118 70 C80 56 34 40 0 34Z" fill="#7aa850" opacity=".9"/></g></symbol>
+<symbol id="orn" viewBox="0 0 180 16"><path d="M0 8H70M110 8H180" stroke="currentColor" stroke-width="1"/><path d="M90 1l7 7-7 7-7-7z" fill="currentColor"/><circle cx="76" cy="8" r="2.5" fill="currentColor"/><circle cx="104" cy="8" r="2.5" fill="currentColor"/></symbol>
+</defs></svg>
+<div id="stage">
+ <div class="card" id="card">
+  <div class="bg" id="bg"></div><div class="glow" id="glow"></div>
+  <div class="border"></div><div class="pattern t"></div><div class="pattern b"></div>
+  <div class="garland l" id="gl"></div><div class="garland r" id="gr"></div>
+  <svg class="leaf l" id="lfl"><use href="#banana"/></svg>
+  <svg class="leaf r" id="lfr"><use href="#banana"/></svg>
+
+  <!-- S1 invocations -->
+  <div class="scene" id="s1">
+   <div class="it lbl" data-a="0">Grihapravesha</div>
+   <div style="height:60px"></div>
+   <div class="it inv" data-a="1">॥ ಶ್ರೀ ಸಿದ್ಧಿವಿನಾಯಕ ಪ್ರಸನ್ನಃ ॥</div>
+   <div class="it inv" data-a="2">॥ ಶ್ರೀ ಮಹಾದೇವ ಪ್ರಸನ್ನಃ ॥</div>
+   <div class="it inv" data-a="3">॥ ಶ್ರೀ ಕುಲದೇವತಾ ಪ್ರಸನ್ನಃ ॥</div>
+  </div>
+  <!-- S2 panchanga -->
+  <div class="scene" id="s2">
+   <div class="it dear" data-a="0">ಪ್ರಿಯರೇ,</div>
+   <div class="it panch" data-a="1">ಸ್ವಸ್ತಿ ಶ್ರೀ ಪರಾಭವ ನಾಮ ಸಂವತ್ಸರದ</div>
+   <div class="it panch" data-a="2">ವೃಶ್ಚಿಕ ಮಾಸ ೨೬ ಸಲುವ ತಾರೀಕು</div>
+   <div class="it panch" data-a="3"><b>12-12-2026ನೇ ಶನಿವಾರ</b></div>
+   <div class="it panch" data-a="4">ಬೆಳಿಗ್ಗೆ ಘಂಟೆ <b>10.58ರ</b></div>
+   <div class="it panch" data-a="5">ಒದಗುವ ಶುಭಮುಹೂರ್ತದಲ್ಲಿ</div>
+  </div>
+  <!-- S3 big date -->
+  <div class="scene" id="s3">
+   <div class="it lbl" data-a="0">Save the date</div>
+   <div style="height:40px"></div>
+   <div class="it bigdate" data-a="1">12·12·2026</div>
+   <div class="it day" data-a="2">ಶನಿವಾರ</div>
+   <svg class="it orn" data-a="3"><use href="#orn"/></svg>
+   <div class="it time" data-a="4">ಬೆಳಿಗ್ಗೆ<b>10:58 AM</b></div>
+   <div class="it muh" data-a="5">ಶುಭಮುಹೂರ್ತ</div>
+  </div>
+  <!-- S4 name -->
+  <div class="scene" id="s4">
+   <div class="it intro" data-a="0">ನಾವು ಸಿರಿಬಾಗಿಲಿನಲ್ಲಿ</div>
+   <div class="it intro" data-a="1">ನಿರ್ಮಿಸಿದ ನೂತನ ಗೃಹ</div>
+   <div class="it name" data-a="2" style="position:relative">‘ಶ್ರೀ ನಿಲಯ’<span class="shine" id="shine">‘ಶ್ರೀ ನಿಲಯ’</span></div>
+   <svg class="it orn" data-a="3"><use href="#orn"/></svg>
+  </div>
+  <!-- S5 ceremony -->
+  <div class="scene" id="s5">
+   <div class="it gp" data-a="0">ಗೃಹಪ್ರವೇಶವನ್ನು</div>
+   <div class="it satya" data-a="1">ಶ್ರೀ ಸತ್ಯನಾರಾಯಣ ಪೂಜೆಯೊಂದಿಗೆ</div>
+   <svg class="it orn" data-a="2"><use href="#orn"/></svg>
+   <div class="it guru" data-a="3">ನೆರವೇರಿಸುವುದಾಗಿ<br>ಗುರುಹಿರಿಯರಿದ್ದು ನಿಶ್ಚಯಿಸಿರುತ್ತೇವೆ.</div>
+  </div>
+  <!-- S6 appeal -->
+  <div class="scene" id="s6">
+   <div class="it appeal" data-a="0">ಆ ಪ್ರಯುಕ್ತ ಈ ಶುಭಕಾರ್ಯಕ್ಕೆ<br>ತಾವೆಲ್ಲರೂ ಬಂಧುಮಿತ್ರರೊಡಗೂಡಿ</div>
+   <div class="it appeal" data-a="1">ಆಗಮಿಸಿ ಶುಭವನ್ನು<br>ಹಾರೈಸಬೇಕಾಗಿ</div>
+   <div class="it appeal" data-a="2"><em>ಅಪೇಕ್ಷಿಸುವ ತಮ್ಮ<br>ಆಗಮನಾಭಿಲಾಷಿಗಳು,</em></div>
+  </div>
+  <!-- S7 hosts -->
+  <div class="scene" id="s7">
+   <img class="it cow" data-a="0" src="cow.png">
+   <div class="it hosts" data-a="1">ಶ್ರೀಮತಿ ಶಾರದಾ ರೈ</div>
+   <div class="it hosts" data-a="2" style="font-size:48px;color:var(--gold)">ಮತ್ತು</div>
+   <div class="it hosts" data-a="3">ಶ್ರೀ ಬಾಲಕೃಷ್ಣ ರೈ</div>
+   <div class="it addr" data-a="4">ಹೊಸಮನೆ, ಸಿರಿಬಾಗಿಲು</div>
+   <div class="it addr" data-a="5" style="margin-top:10px">ಫೋನ್: <span class="phone">7025775079</span></div>
+  </div>
+  <!-- S8 finale -->
+  <div class="scene" id="s8">
+   <div class="it diya" data-a="0">🪔</div>
+   <div class="it name" data-a="1" style="font-size:150px">ಶ್ರೀ ನಿಲಯ</div>
+   <div class="it bandhu" data-a="2">ಬಂಧುಮಿತ್ರರ ಸವಿನಯ ಆಮಂತ್ರಣ</div>
+   <div class="it quote" data-a="3">“ಸಂತಸದ ಆಗಮನವೇ<br>ಸಂಭ್ರಮದ ಉಡುಗೊರೆ”</div>
+   <div class="it bless" data-a="4">12·12·2026 &nbsp;•&nbsp; 10:58 AM &nbsp;•&nbsp; ಸಿರಿಬಾಗಿಲು</div>
+  </div>
+  <svg id="mand" class="mand" viewBox="-100 -100 200 200"><g id="mg"></g></svg>
+  <div id="petals"></div>
+ </div>
+ <div class="flash" id="flash"></div>
+ <div class="door l" id="dl"><div class="k"></div></div>
+ <div class="door r" id="dr"><div class="k"></div></div>
+ <div class="welcome" id="wel">
+  <div class="diya it" id="wdiya">🪔</div>
+  <div class="s it" id="ws">ಗೃಹಪ್ರವೇಶ ಆಮಂತ್ರಣ</div>
+  <h2 class="it" id="wh">ಶ್ರೀ ನಿಲಯ</h2>
+  <p class="it" id="wp">ಬಂಧುಮಿತ್ರರ ಸವಿನಯ ಆಮಂತ್ರಣ</p>
+  <div class="d it" id="wd">12 · 12 · 2026 &nbsp;|&nbsp; 10:58 AM</div>
+ </div>
+ <div class="fade" id="fade"></div>
+</div>
+<script>
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const out=x=>1-Math.pow(1-clamp(x),3);
+const $=id=>document.getElementById(id);
+// scene timings [start,end, stagger]
+const S={s1:[6.2,13,0.7],s2:[13,21,0.75],s3:[21,28.5,0.55],s4:[28.5,36,0.8],s5:[36,43,0.8],s6:[43,49.5,1.0],s7:[49.5,55.5,0.55],s8:[55.5,61,0.5]};
+const petals=[];const P=$('petals');
+const cols=['#ff9f1c','#e85d04','#ffd166','#d62828','#f77f00'];
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+for(let i=0;i<26;i++){const e=document.createElement('div');e.className='petal';e.style.background=cols[i%5];P.appendChild(e);
+ petals.push({e,x:rnd()*1080,sp:70+rnd()*80,ph:rnd()*30,sw:20+rnd()*40,rot:rnd()*360,rs:40+rnd()*80,sc:.7+rnd()*.8})}
+function show(el,p){el.style.opacity=p;el.style.transform=`translateY(${(1-p)*40}px)`}
+window.seek=function(t){
+ // entrance 0-6.2
+ const w=out((t-0.3)/1.0);
+ $('wdiya').style.opacity=w;$('wdiya').style.transform=`scale(${.6+.4*w})`;
+ [['ws',0.9],['wh',1.4],['wp',2.0],['wd',2.5]].forEach(([id,d])=>show($(id),out((t-d)/0.9)));
+ const op=ease((t-4.3)/1.6); // doors open
+ $('dl').style.transform=`perspective(2200px) rotateY(${op*-100}deg)`;
+ $('dr').style.transform=`perspective(2200px) rotateY(${op*100}deg)`;
+ const dv=t<6.2;$('dl').style.display=$('dr').style.display=dv?'block':'none';
+ $('wel').style.opacity=1-clamp((t-4.0)/0.7);
+ $('flash').style.opacity=clamp(Math.sin(clamp((t-4.4)/2.2)*Math.PI))*.9;
+ // card zoom in as doors open
+ const cz=1.12-0.12*ease((t-4.3)/2.5);
+ $('card').style.transform=`scale(${cz+0.015*Math.sin(t*0.3)})`;
+ // ambient
+ $('gl').style.transform=`translateY(${Math.sin(t*1.2)*8}px)`;$('gr').style.transform=`translateY(${Math.sin(t*1.2+2)*8}px)`;
+ $('lfl').style.transform=`rotate(${Math.sin(t*.9)*1.5}deg)`;$('lfr').style.transform=`scaleX(-1) rotate(${Math.sin(t*.9+1)*1.5}deg)`;
+ $('mand').style.transform=`translateX(-50%) rotate(${t*4}deg)`;
+ $('glow').style.opacity=.6+.4*Math.sin(t*.8);
+ // scenes
+ for(const [id,[a,b,st]] of Object.entries(S)){
+  const sc=$(id);const vis=t>a-0.1&&t<b+0.1;sc.style.display=vis?'flex':'none';if(!vis)continue;
+  const fo=b>=60?1:1-clamp((t-(b-0.6))/0.6);
+  sc.querySelectorAll('.it').forEach(el=>{const k=+el.dataset.a;const p=out((t-a-0.3-k*st)/0.9);
+   el.style.opacity=p*fo;el.style.transform=`translateY(${(1-p)*50-(1-fo)*30}px) scale(${.96+.04*p})`;
+   el.style.filter=el.classList.contains('name')?'drop-shadow(0 4px 0 #fff8)':`blur(${(1-p)*8}px)`;});
+ }
+ const sh=$('shine');sh.style.backgroundPosition=`${200-((t-31.5)/2.2)*300}% 0`;
+ // petals: shower around door opening and finale, light otherwise
+ const dens=t<4.3?0:(t<12?1:(t>55?1:0.3));
+ petals.forEach((p,i)=>{const life=(t*p.sp+p.ph*60);const y=(life%2300)-150;
+  p.e.style.display=(i/petals.length)<dens?'block':'none';
+  p.e.style.transform=`translate(${p.x+Math.sin(t*1.3+p.ph)*p.sw}px,${y}px) rotate(${p.rot+t*p.rs}deg) scale(${p.sc})`});
+ $('fade').style.opacity=clamp((t-59)/1)+ (1-clamp(t/0.4));
+};
+(function(){const g=$('mg');let h='';
+for(let r of [30,55,80]){h+=`<circle r="${r}" fill="none" stroke="#b8893a" stroke-width="1.2"/>`}
+for(let i=0;i<16;i++){const a=i*22.5;h+=`<g transform="rotate(${a})"><path d="M0 -30 C10 -45 10 -60 0 -78 C-10 -60 -10 -45 0 -30Z" fill="#2f5a34" opacity=".8"/><circle cy="-88" r="4" fill="#e07c00"/></g>`}
+for(let i=0;i<8;i++){h+=`<g transform="rotate(${i*45+11})"><path d="M0 -8 C6 -16 6 -22 0 -28 C-6 -22 -6 -16 0 -8Z" fill="#8e2a2a"/></g>`}
+h+='<circle r="6" fill="#b8893a"/>';g.innerHTML=h})();
+window.seek(0);
+</script></body></html>

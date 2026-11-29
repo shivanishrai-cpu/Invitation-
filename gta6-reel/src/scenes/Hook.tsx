@@ -2,6 +2,7 @@ import type React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { C, CLAMP, EASE_IO, FONT_DISPLAY } from "../design";
 import { RollingNumber } from "../remocn/rolling-number";
+import { vo } from "../script";
 import { makeSkyline, Palm, SkylineLayer, SunsetSky } from "../components/Skyline";
 
 const far = makeSkyline("hook-far", 1080, 120, 260, 40, 90);
@@ -15,7 +16,7 @@ const YEARS_BASE = 1150;
 export const Hook: React.FC<{ revealOverride?: number }> = ({ revealOverride }) => {
   const f = useCurrentFrame();
   const reveal =
-    revealOverride ?? interpolate(f, [58, 104], [0, 1], { ...CLAMP, easing: EASE_IO });
+    revealOverride ?? interpolate(f, [vo("h2").from - 6, vo("h2").from + 40], [0, 1], { ...CLAMP, easing: EASE_IO });
   const rise = (1 - reveal) * 280;
   const push = interpolate(f, [0, 180], [1, 1.045], CLAMP);
   const yearOpacity = interpolate(f, [0, 8, 96, 130], [0, 0.2, 0.2, 0.09], CLAMP);

@@ -1,11 +1,11 @@
 GTA 6: HYPE VS FACTS — VOICEOVER RECORDING SCRIPT
 Composition: GTA6DeepResearch · 1080x1920 · 30 fps · 1,800 frames (60.0 s)
 
-No voiceover.wav was supplied, so the current render is a text-led draft with
-on-screen captions only. Record each block so it fits its window (times are
-hard scene boundaries; leave about 0.2 s of air at each end). Save the take as
-public/assets/voiceover.wav (48 kHz, mono or stereo) and the captions will be
-retimed to it.
+The current render uses a male synthetic voice (Kokoro TTS, am_fenrir),
+generated locally from src/vo-plan.json at the user's request. Exact per-line
+frames are in src/vo-timing.json. To replace it with a human read, record each
+block so it fits its window (leave about 0.2 s of air at each end), save it as
+public/assets/voiceover.wav (48 kHz), and update the frames in vo-timing.json.
 
 Delivery: calm, late-night documentary. Measured, not hype. Slight lift on the
 highlighted words.

@@ -1,0 +1,45 @@
+{
+  "voice": "am_fenrir",
+  "lang": "en-us",
+  "fps": 30,
+  "phonemeFixes": { "lˈiːoʊnˌiːdə": "lˌiːoʊnˈiːdə" },
+  "scenes": [
+    { "id": "hook", "from": 0, "to": 180, "maxEnd": 206, "chunks": [
+      { "id": "h1", "text": "Thirteen years after GTA 5,", "tts": "Thirteen years after GTA Five,", "key": "Thirteen years" },
+      { "id": "h2", "text": "GTA 6 is finally here.", "tts": "GTA Six is finally here.", "key": "finally here" },
+      { "id": "h3", "text": "But the story goes way beyond", "tts": "But the story goes way beyond" },
+      { "id": "h4", "text": "a return to Vice City.", "tts": "a return to Vice City.", "key": "Vice City" }
+    ]},
+    { "id": "setting", "from": 180, "to": 480, "chunks": [
+      { "id": "s1", "text": "Vice City is only part of the story.", "tts": "Vice City is only part of the story.", "key": "part" },
+      { "id": "s2", "text": "Rockstar sets the game in Leonida,", "tts": "Rockstar sets the game in Leeoneeda,", "key": "Leonida" },
+      { "id": "s3", "text": "and the conspiracy at its center", "tts": "and the conspiracy at its center", "key": "conspiracy" },
+      { "id": "s4", "text": "stretches across the state.", "tts": "stretches across the state.", "key": "across the state" }
+    ]},
+    { "id": "characters", "from": 480, "to": 870, "chunks": [
+      { "id": "c1", "text": "Jason and Lucia think they have an easy score.", "tts": "Jason and Lucia think they have an easy score.", "key": "easy score", "pauseAfter": 0.45 },
+      { "id": "c2", "text": "It goes wrong.", "tts": "It goes wrong.", "key": "wrong" },
+      { "id": "c3", "text": "Suddenly they're caught in something much bigger,", "tts": "Suddenly they're caught in something much bigger,", "key": "much bigger" },
+      { "id": "c4", "text": "and the person each has to trust", "tts": "and the person each has to trust", "key": "trust" },
+      { "id": "c5", "text": "is the other.", "tts": "is the other.", "key": "the other" }
+    ]},
+    { "id": "gap", "from": 870, "to": 1230, "chunks": [
+      { "id": "g1", "text": "Here's what thirteen years actually means:", "tts": "Here's what thirteen years actually means:", "key": "thirteen years" },
+      { "id": "g2", "text": "the gap between two new mainline GTA games.", "tts": "the gap between two new mainline GTA games.", "key": "mainline" },
+      { "id": "g3", "text": "It doesn't mean the franchise", "tts": "It doesn't mean the franchise", "key": "doesn't" },
+      { "id": "g4", "text": "went quiet in between.", "tts": "went quiet in between.", "key": "quiet" }
+    ]},
+    { "id": "launch", "from": 1230, "to": 1530, "chunks": [
+      { "id": "l1", "text": "Rockstar launched GTA 6", "tts": "Rockstar launched GTA Six", "key": "launched" },
+      { "id": "l2", "text": "on November 19, 2026,", "tts": "on November nineteenth, twenty twenty-six,", "key": "November 19, 2026" },
+      { "id": "l3", "text": "for PlayStation 5\nand Xbox Series X|S.", "tts": "for PlayStation Five and Xbox Series X and S." },
+      { "id": "l4", "text": "PC wasn't part of that launch.", "tts": "PC wasn't part of that launch.", "key": "wasn't" }
+    ]},
+    { "id": "payoff", "from": 1530, "to": 1736, "chunks": [
+      { "id": "p1", "text": "So when a clip says the map is twice as big,", "tts": "So when a clip says the map is twice as big,", "key": "twice as big" },
+      { "id": "p2", "text": "or every building is enterable,", "tts": "or every building is enterable,", "key": "enterable" },
+      { "id": "p3", "text": "ask one question:", "tts": "ask one question:", "pauseAfter": 0.35 },
+      { "id": "p4", "text": "where's the proof?", "tts": "where's the proof?", "key": "proof" }
+    ]}
+  ]
+}

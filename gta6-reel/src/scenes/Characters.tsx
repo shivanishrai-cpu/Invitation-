@@ -1,9 +1,11 @@
 import type React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, CLAMP, EASE_IO, EASE_OUT, FONT_BODY, FONT_DISPLAY } from "../design";
-import { FACTS } from "../script";
+import { FACTS, SCENES, vo, voWord } from "../script";
 
-const CUT = 95; // hard cut on "It goes wrong."
+const FROM = SCENES[2].from;
+
+const CUT = vo("c2").from - FROM; // hard cut on "It goes wrong."
 const CARD_W = 400;
 const CARD_H = 560;
 
@@ -90,8 +92,10 @@ export const Characters: React.FC = () => {
 
   // After the hard cut: off-balance layout, warm alarm wash, then the line.
   const t = f - CUT;
-  const draw = interpolate(t, [60, 140], [0, 1], { ...CLAMP, easing: EASE_IO });
-  const trustIn = interpolate(t, [150, 168], [0, 1], { ...CLAMP, easing: EASE_OUT });
+  const drawAt = vo("c4").from - FROM - CUT - 8;
+  const trustAt = voWord("c4", "trust") - FROM - CUT;
+  const draw = interpolate(t, [drawAt, drawAt + 56], [0, 1], { ...CLAMP, easing: EASE_IO });
+  const trustIn = interpolate(t, [trustAt - 2, trustAt + 14], [0, 1], { ...CLAMP, easing: EASE_OUT });
   const settle = interpolate(t, [0, 10], [1.06, 1], { ...CLAMP, easing: EASE_OUT });
   const shake = t < 8 ? Math.sin(t * 2.7) * (8 - t) * 1.2 : 0;
   const J = { x: 80, y: 350, rot: -4 };

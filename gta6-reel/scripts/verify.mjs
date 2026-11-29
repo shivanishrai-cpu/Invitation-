@@ -12,6 +12,7 @@ const [n, d] = v.r_frame_rate.split("/").map(Number);
 const fps = n / d;
 const frames = Number(v.nb_read_frames);
 const duration = Number(probe.format.duration);
+const needAudio = existsSync("public/assets/voiceover.wav");
 const checks = [
   ["codec", v.codec_name, v.codec_name === expect.codec],
   ["dimensions", `${v.width}x${v.height}`, v.width === expect.width && v.height === expect.height],
@@ -19,9 +20,11 @@ const checks = [
   ["frame count", frames, frames === expect.frames],
   ["duration (s)", duration.toFixed(3), Math.abs(duration - expect.frames / expect.fps) < 0.05],
   ["pixel format", v.pix_fmt, v.pix_fmt === "yuv420p"],
-  ["audio stream", a ? `${a.codec_name} ${a.sample_rate}Hz` : "none (text-led draft, no audio supplied)", a ? a.codec_name === "aac" : true],
+  ["audio stream", a ? `${a.codec_name} ${a.sample_rate}Hz ${a.channels}ch` : "none", needAudio ? !!a && a.codec_name === "aac" : !a || a.codec_name === "aac"],
+  ...(a ? [["audio duration (s)", Number(a.duration).toFixed(3), Math.abs(Number(a.duration) - expect.frames / expect.fps) < 0.1]] : []),
 ];
 let ok = true;
+if (needAudio) console.log("voiceover present at public/assets/voiceover.wav: AAC audio required");
 for (const [name, value, pass] of checks) { console.log(`${pass ? "PASS" : "FAIL"}  ${name}: ${value}`); ok &&= pass; }
 console.log(`size: ${(statSync(file).size / 1e6).toFixed(2)} MB`);
 process.exit(ok ? 0 : 1);

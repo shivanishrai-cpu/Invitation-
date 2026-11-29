@@ -2,9 +2,11 @@ import type React from "react";
 import { AbsoluteFill, interpolate, Sequence, useCurrentFrame } from "remotion";
 import { C, CLAMP, EASE_IO, EASE_OUT, FONT_BODY, FONT_DISPLAY } from "../design";
 import { RulerScrub } from "../remocn/ruler-scrub";
-import { FACTS } from "../script";
+import { FACTS, SCENES, vo } from "../script";
 
-const HANDOFF = 160;
+const FROM = SCENES[3].from;
+
+const HANDOFF = 108; // ruler lands on 2026 during "thirteen years actually means", timeline follows
 const LX = 120;
 const RX = 960 - 20;
 const LINE_Y = 700;
@@ -21,7 +23,7 @@ export const Gap: React.FC = () => {
   const rightIn = interpolate(t, [44, 60], [0, 1], { ...CLAMP, easing: EASE_OUT });
   const takeIn = interpolate(t, [60, 80], [0, 1], { ...CLAMP, easing: EASE_OUT });
   // "went quiet in between": the in-between years light up softly (activity, not releases).
-  const between = interpolate(f, [272, 320], [0, 1], { ...CLAMP, easing: EASE_OUT });
+  const between = interpolate(f, [vo("g4").from - FROM, vo("g4").from - FROM + 40], [0, 1], { ...CLAMP, easing: EASE_OUT });
   const years = b.year - a.year;
 
   return (

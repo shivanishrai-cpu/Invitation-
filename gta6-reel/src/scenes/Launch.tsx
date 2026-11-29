@@ -1,10 +1,12 @@
 import type React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { C, CLAMP, EASE_IO, EASE_OUT, FONT_BODY, FONT_DISPLAY } from "../design";
-import { FACTS } from "../script";
+import { FACTS, SCENES, vo } from "../script";
 
-const PLATFORMS_AT = 132;
-const PC_AT = 216; // only while "PC wasn't part of that launch" is spoken
+const FROM = SCENES[4].from;
+
+const PLATFORMS_AT = vo("l3").from - FROM;
+const PC_AT = vo("l4").from - FROM; // only while "PC wasn't part of that launch" is spoken
 
 /** 00:41–00:51. Date first, then the two console names, then the PC line. Clean type, no fake store UI. */
 export const Launch: React.FC = () => {

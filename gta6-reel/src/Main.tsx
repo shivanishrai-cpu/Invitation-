@@ -1,5 +1,5 @@
 import type React from "react";
-import { AbsoluteFill, Freeze, Sequence } from "remotion";
+import { AbsoluteFill, Audio, Freeze, Sequence, staticFile } from "remotion";
 import { Backdrop, CaptionScrim, Captions, ChapterSlug, Grain, ProgressRule, Vignette } from "./components/chrome";
 import { Characters } from "./scenes/Characters";
 import { Gap } from "./scenes/Gap";
@@ -21,6 +21,8 @@ const VIEW: Record<SceneId, React.FC> = {
 export const GTA6DeepResearch: React.FC = () => (
   <AbsoluteFill style={{ background: "#0D0816" }}>
     <Backdrop />
+    {/* Voiceover: local Kokoro TTS (am_fenrir), approved by the user. No music supplied. */}
+    <Audio src={staticFile("assets/voiceover.wav")} volume={1} />
     {SCENES.map((s) => {
       const View = VIEW[s.id];
       return (

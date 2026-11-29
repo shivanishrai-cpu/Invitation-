@@ -2,13 +2,15 @@ import type React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { C, CLAMP, EASE_IO, EASE_OUT, FONT_BODY, FONT_DISPLAY } from "../design";
 import { makeSkyline, Palm, SkylineLayer, SunsetSky } from "../components/Skyline";
-import { FACTS } from "../script";
+import { FACTS, SCENES, vo, voWord } from "../script";
+
+const FROM = SCENES[1].from;
 
 const far = makeSkyline("set-far", 1080, 160, 330, 36, 80);
 const mid = makeSkyline("set-mid", 1080, 120, 400, 46, 110);
 const near = makeSkyline("set-near", 1080, 70, 470, 70, 170);
 
-const CUT = 120;
+const CUT = voWord("s2", "Leonida") - FROM - 20;
 
 // Abstract route nodes (illustration, not geography).
 const NODES: Array<[number, number]> = [
@@ -55,7 +57,7 @@ const RouteDiagram: React.FC<{ f: number }> = ({ f }) => {
   const headIn = interpolate(t, [14, 36], [0, 1], { ...CLAMP, easing: EASE_OUT });
   const tagIn = interpolate(t, [30, 48], [0, 1], { ...CLAMP, easing: EASE_OUT });
   // "stretches across the state": nodes light in sequence late in the beat.
-  const sweep = interpolate(f, [230, 290], [0, NODES.length], CLAMP);
+  const sweep = interpolate(f, [vo("s4").from - FROM, vo("s4").to - FROM + 12], [0, NODES.length], CLAMP);
   const streets = near.map((b) => b.x).filter((x) => x > 10 && x < 1070);
 
   return (

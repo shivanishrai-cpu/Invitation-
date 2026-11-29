@@ -3,12 +3,14 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import type { Caption } from "@remotion/captions";
 import { C, CLAMP, EASE_OUT, FONT_BODY, FONT_DISPLAY } from "../design";
 import { CaptionStamp } from "../remocn/caption-stamp";
-import { FACTS } from "../script";
+import { FACTS, SCENES, vo, voWord } from "../script";
+
+const FROM = SCENES[5].from;
 
 const ms = (frames: number) => Math.round((frames / 30) * 1000);
-const PROOF_AT = 160;
+const PROOF_AT = vo("p4").from - FROM;
 const END_AT = 210; // title fully on screen from here: final 2 seconds (global 1740-1800)
-const END_FADE = 198;
+const END_FADE = 202;
 
 const stampAt = (frame: number): Caption[] => [
   { text: "UNVERIFIED", startMs: ms(frame), endMs: ms(260), timestampMs: ms(frame), confidence: 1 },
@@ -76,8 +78,8 @@ export const Payoff: React.FC = () => {
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ opacity: bodyOut }}>
-      <RumorCard text={FACTS.rumors[0]} top={330} inAt={4} stamp={36} dim={dim} />
-      <RumorCard text={FACTS.rumors[1]} top={620} inAt={70} stamp={100} dim={dim} />
+      <RumorCard text={FACTS.rumors[0]} top={330} inAt={vo("p1").from - FROM} stamp={voWord("p1", "twice") - FROM} dim={dim} />
+      <RumorCard text={FACTS.rumors[1]} top={620} inAt={vo("p2").from - FROM - 2} stamp={voWord("p2", "enterable") - FROM} dim={dim} />
       {f >= PROOF_AT ? (
         <div style={{ position: "absolute", left: 80, top: 520, opacity: proofIn, transform: `scale(${1.08 - proofIn * 0.08})`, transformOrigin: "0 50%" }}>
           <div style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 190, lineHeight: 0.95, color: C.ivory }}>

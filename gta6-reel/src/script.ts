@@ -3,6 +3,8 @@
 // information. See out/sources.md. Do not add a PC date, map size or
 // speculative gameplay features.
 
+import voTiming from "./vo-timing.json";
+
 export type SceneId = "hook" | "setting" | "characters" | "gap" | "launch" | "payoff";
 
 export interface Scene {
@@ -66,40 +68,41 @@ export interface Cue {
   key?: string; // the one highlighted word or phrase
 }
 
-// Text-led draft: no voiceover.wav was supplied, so these cues are timed for
-// reading. If narration arrives, retime them to the recording.
-export const CUES: Cue[] = [
-  { from: 2, to: 50, text: "Thirteen years after GTA 5,", key: "Thirteen years" },
-  { from: 52, to: 98, text: "GTA 6 is finally here.", key: "finally here" },
-  { from: 100, to: 138, text: "But the story goes way beyond" },
-  { from: 140, to: 178, text: "a return to Vice City.", key: "Vice City" },
+// Captions and visual hits follow the recorded voiceover. Timings come from
+// src/vo-timing.json, written by scripts/voiceover.py from src/vo-plan.json.
+interface VoChunk {
+  id: string;
+  scene: string;
+  text: string;
+  key?: string | null;
+  from: number;
+  to: number;
+}
+const CHUNKS: VoChunk[] = voTiming.chunks;
 
-  { from: 182, to: 255, text: "Vice City is only part of the story.", key: "part" },
-  { from: 258, to: 340, text: "Rockstar sets the game in Leonida,", key: "Leonida" },
-  { from: 343, to: 405, text: "and the conspiracy at its center", key: "conspiracy" },
-  { from: 408, to: 477, text: "stretches across the state.", key: "across the state" },
+/** Frames (global) when a voiceover chunk starts and ends. */
+export function vo(id: string): { from: number; to: number } {
+  const c = CHUNKS.find((x) => x.id === id);
+  if (!c) throw new Error(`No voiceover chunk ${id}`);
+  return { from: c.from, to: c.to };
+}
 
-  { from: 482, to: 572, text: "Jason and Lucia think they have an easy score.", key: "easy score" },
-  { from: 575, to: 620, text: "It goes wrong.", key: "wrong" },
-  { from: 623, to: 720, text: "Suddenly they're caught in something much bigger,", key: "much bigger" },
-  { from: 723, to: 795, text: "and the person each has to trust", key: "trust" },
-  { from: 798, to: 867, text: "is the other.", key: "the other" },
+/** Estimated global frame a word is spoken, by its position in the chunk text. */
+export function voWord(id: string, word: string): number {
+  const c = CHUNKS.find((x) => x.id === id);
+  if (!c) throw new Error(`No voiceover chunk ${id}`);
+  const at = Math.max(0, c.text.indexOf(word));
+  return Math.round(c.from + (at / c.text.length) * (c.to - c.from));
+}
 
-  { from: 872, to: 950, text: "Here's what thirteen years actually means:", key: "thirteen years" },
-  { from: 953, to: 1060, text: "the gap between two new mainline GTA games.", key: "mainline" },
-  { from: 1063, to: 1135, text: "It doesn't mean the franchise", key: "doesn't" },
-  { from: 1138, to: 1227, text: "went quiet in between.", key: "quiet" },
-
-  { from: 1232, to: 1285, text: "Rockstar launched GTA 6", key: "launched" },
-  { from: 1288, to: 1360, text: "on November 19, 2026,", key: "November 19, 2026" },
-  { from: 1363, to: 1443, text: "for PlayStation 5\nand Xbox Series X|S." },
-  { from: 1446, to: 1527, text: "PC wasn't part of that launch.", key: "wasn't" },
-
-  { from: 1532, to: 1605, text: "So when a clip says the map is twice as big,", key: "twice as big" },
-  { from: 1608, to: 1660, text: "or every building is enterable,", key: "enterable" },
-  { from: 1663, to: 1690, text: "ask one question:" },
-  { from: 1692, to: 1738, text: "where's the proof?", key: "proof" },
-];
+// A cue stays up until just before the next line, or ~0.8 s after its own
+// line ends when a silence follows. Nothing runs into the end title (1740).
+export const CUES: Cue[] = CHUNKS.map((c, i) => {
+  const next = CHUNKS[i + 1];
+  const hold = c.to + 24;
+  const to = Math.min(next ? next.from - 2 : 1738, hold, 1738);
+  return { from: Math.max(0, c.from - 2), to, text: c.text, key: c.key ?? undefined };
+});
 
 export const FACTS = {
   previousMainline: { year: 2013, title: "GTA V" },

@@ -32,6 +32,9 @@ A reusable recipe for vertical explainer and documentary reels. It holds design 
 - Use explicit `\n` breaks to avoid one-word orphans.
 - If narration exists, time cues to the recording. If not, time them for reading (≥ 1.3 s for ~5 words), ship a text-led draft, and write the recording script with per-scene timecodes. Never insert a synthetic voice without approval.
 - Mix music well under the voice. Duck or drop it where the script calls for a beat.
+- Synthetic voice only with explicit approval. Prefer a free local model such as Kokoro via `kokoro-onnx` (CPU, Apache-2.0), with no paid APIs or accounts. Synthesize one clip per caption phrase, check tricky names at the phoneme level, and fit each scene at the slowest speed that fits (cap about 1.3×). If a line can't fit naturally, let it spill a few frames into a scene with slack rather than rushing it.
+- Write per-phrase frame timings to JSON and drive captions and every visual hit from it, so a new take re-syncs automatically.
+- Loudness-normalize the voice (two-pass `loudnorm`, about -14 to -16 LUFS, -1.5 dBTP). Verify the AAC stream's presence and duration in the final MP4.
 
 ## 5. Restyling third-party components (remocn and similar)
 - Vendor the source into the project and rewrite `@/` aliases to relative paths if the registry host is unreachable. The plugin's local clone usually contains `registry/remocn/*`.

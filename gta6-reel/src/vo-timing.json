@@ -1,0 +1,206 @@
+{
+  "voice": "am_fenrir",
+  "fps": 30,
+  "chunks": [
+    {
+      "id": "h1",
+      "scene": "hook",
+      "text": "Thirteen years after GTA 5,",
+      "key": "Thirteen years",
+      "from": 8,
+      "to": 62
+    },
+    {
+      "id": "h2",
+      "scene": "hook",
+      "text": "GTA 6 is finally here.",
+      "key": "finally here",
+      "from": 64,
+      "to": 112
+    },
+    {
+      "id": "h3",
+      "scene": "hook",
+      "text": "But the story goes way beyond",
+      "key": null,
+      "from": 117,
+      "to": 160
+    },
+    {
+      "id": "h4",
+      "scene": "hook",
+      "text": "a return to Vice City.",
+      "key": "Vice City",
+      "from": 166,
+      "to": 200
+    },
+    {
+      "id": "s1",
+      "scene": "setting",
+      "text": "Vice City is only part of the story.",
+      "key": "part",
+      "from": 207,
+      "to": 269
+    },
+    {
+      "id": "s2",
+      "scene": "setting",
+      "text": "Rockstar sets the game in Leonida,",
+      "key": "Leonida",
+      "from": 283,
+      "to": 342
+    },
+    {
+      "id": "s3",
+      "scene": "setting",
+      "text": "and the conspiracy at its center",
+      "key": "conspiracy",
+      "from": 347,
+      "to": 399
+    },
+    {
+      "id": "s4",
+      "scene": "setting",
+      "text": "stretches across the state.",
+      "key": "across the state",
+      "from": 414,
+      "to": 455
+    },
+    {
+      "id": "c1",
+      "scene": "characters",
+      "text": "Jason and Lucia think they have an easy score.",
+      "key": "easy score",
+      "from": 484,
+      "to": 560
+    },
+    {
+      "id": "c2",
+      "scene": "characters",
+      "text": "It goes wrong.",
+      "key": "wrong",
+      "from": 581,
+      "to": 607
+    },
+    {
+      "id": "c3",
+      "scene": "characters",
+      "text": "Suddenly they're caught in something much bigger,",
+      "key": "much bigger",
+      "from": 621,
+      "to": 684
+    },
+    {
+      "id": "c4",
+      "scene": "characters",
+      "text": "and the person each has to trust",
+      "key": "trust",
+      "from": 690,
+      "to": 738
+    },
+    {
+      "id": "c5",
+      "scene": "characters",
+      "text": "is the other.",
+      "key": "the other",
+      "from": 753,
+      "to": 776
+    },
+    {
+      "id": "g1",
+      "scene": "gap",
+      "text": "Here's what thirteen years actually means:",
+      "key": "thirteen years",
+      "from": 874,
+      "to": 941
+    },
+    {
+      "id": "g2",
+      "scene": "gap",
+      "text": "the gap between two new mainline GTA games.",
+      "key": "mainline",
+      "from": 950,
+      "to": 1033
+    },
+    {
+      "id": "g3",
+      "scene": "gap",
+      "text": "It doesn't mean the franchise",
+      "key": "doesn't",
+      "from": 1048,
+      "to": 1089
+    },
+    {
+      "id": "g4",
+      "scene": "gap",
+      "text": "went quiet in between.",
+      "key": "quiet",
+      "from": 1103,
+      "to": 1142
+    },
+    {
+      "id": "l1",
+      "scene": "launch",
+      "text": "Rockstar launched GTA 6",
+      "key": "launched",
+      "from": 1234,
+      "to": 1287
+    },
+    {
+      "id": "l2",
+      "scene": "launch",
+      "text": "on November 19, 2026,",
+      "key": "November 19, 2026",
+      "from": 1294,
+      "to": 1362
+    },
+    {
+      "id": "l3",
+      "scene": "launch",
+      "text": "for PlayStation 5\nand Xbox Series X|S.",
+      "key": null,
+      "from": 1365,
+      "to": 1464
+    },
+    {
+      "id": "l4",
+      "scene": "launch",
+      "text": "PC wasn't part of that launch.",
+      "key": "wasn't",
+      "from": 1470,
+      "to": 1524
+    },
+    {
+      "id": "p1",
+      "scene": "payoff",
+      "text": "So when a clip says the map is twice as big,",
+      "key": "twice as big",
+      "from": 1534,
+      "to": 1602
+    },
+    {
+      "id": "p2",
+      "scene": "payoff",
+      "text": "or every building is enterable,",
+      "key": "enterable",
+      "from": 1606,
+      "to": 1654
+    },
+    {
+      "id": "p3",
+      "scene": "payoff",
+      "text": "ask one question:",
+      "key": null,
+      "from": 1657,
+      "to": 1692
+    },
+    {
+      "id": "p4",
+      "scene": "payoff",
+      "text": "where's the proof?",
+      "key": "proof",
+      "from": 1703,
+      "to": 1730
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "voice": "am_fenrir",
+  "fps": 30,
+  "totalFrames": 2384,
+  "endTitleFrames": 66,
+  "scenes": [
+    {
+      "id": "hook",
+      "from": 0,
+      "to": 180,
+      "voEnd": 200
+    },
+    {
+      "id": "setting",
+      "from": 180,
+      "to": 447,
+      "voEnd": 425
+    },
+    {
+      "id": "characters",
+      "from": 447,
+      "to": 720,
+      "voEnd": 696
+    },
+    {
+      "id": "gap",
+      "from": 720,
+      "to": 979,
+      "voEnd": 955
+    },
+    {
+      "id": "launch",
+      "from": 979,
+      "to": 1280,
+      "voEnd": 1258
+    },
+    {
+      "id": "numbers",
+      "from": 1280,
+      "to": 1809,
+      "voEnd": 1783
+    },
+    {
+      "id": "success",
+      "from": 1809,
+      "to": 2124,
+      "voEnd": 2094
+    },
+    {
+      "id": "payoff",
+      "from": 2124,
+      "to": 2384,
+      "voEnd": 2306
+    }
+  ],
+  "chunks": [
+    {
+      "id": "h1",
+      "scene": "hook",
+      "text": "Thirteen years after GTA 5,",
+      "key": "Thirteen years",
+      "from": 8,
+      "to": 62
+    },
+    {
+      "id": "h2",
+      "scene": "hook",
+      "text": "GTA 6 is finally here.",
+      "key": "finally here",
+      "from": 64,
+      "to": 112
+    },
+    {
+      "id": "h3",
+      "scene": "hook",
+      "text": "But the story goes way beyond",
+      "key": null,
+      "from": 117,
+      "to": 160
+    },
+    {
+      "id": "h4",
+      "scene": "hook",
+      "text": "a return to Vice City.",
+      "key": "Vice City",
+      "from": 166,
+      "to": 200
+    },
+    {
+      "id": "s1",
+      "scene": "setting",
+      "text": "Vice City is only part of the story.",
+      "key": "part",
+      "from": 207,
+      "to": 265
+    },
+    {
+      "id": "s2",
+      "scene": "setting",
+      "text": "Rockstar sets the game in Leonida,",
+      "key": "Leonida",
+      "from": 274,
+      "to": 327
+    },
+    {
+      "id": "s3",
+      "scene": "setting",
+      "text": "and the conspiracy at its center",
+      "key": "conspiracy",
+      "from": 331,
+      "to": 378
+    },
+    {
+      "id": "s4",
+      "scene": "setting",
+      "text": "stretches across the state.",
+      "key": "across the state",
+      "from": 387,
+      "to": 425
+    },
+    {
+      "id": "c1",
+      "scene": "characters",
+      "text": "Jason and Lucia think they have an easy score.",
+      "key": "easy score",
+      "from": 451,
+      "to": 520
+    },
+    {
+      "id": "c2",
+      "scene": "characters",
+      "text": "It goes wrong.",
+      "key": "wrong",
+      "from": 532,
+      "to": 556
+    },
+    {
+      "id": "c3",
+      "scene": "characters",
+      "text": "Suddenly they're caught in something much bigger,",
+      "key": "much bigger",
+      "from": 565,
+      "to": 619
+    },
+    {
+      "id": "c4",
+      "scene": "characters",
+      "text": "and the person each has to trust",
+      "key": "trust",
+      "from": 623,
+      "to": 667
+    },
+    {
+      "id": "c5",
+      "scene": "characters",
+      "text": "is the other.",
+      "key": "the other",
+      "from": 676,
+      "to": 696
+    },
+    {
+      "id": "g1",
+      "scene": "gap",
+      "text": "Here's what thirteen years actually means:",
+      "key": "thirteen years",
+      "from": 724,
+      "to": 782
+    },
+    {
+      "id": "g2",
+      "scene": "gap",
+      "text": "the gap between two new mainline GTA games.",
+      "key": "mainline",
+      "from": 788,
+      "to": 866
+    },
+    {
+      "id": "g3",
+      "scene": "gap",
+      "text": "It doesn't mean the franchise",
+      "key": "doesn't",
+      "from": 875,
+      "to": 914
+    },
+    {
+      "id": "g4",
+      "scene": "gap",
+      "text": "went quiet in between.",
+      "key": "quiet",
+      "from": 923,
+      "to": 955
+    },
+    {
+      "id": "l1",
+      "scene": "launch",
+      "text": "Rockstar launched GTA 6",
+      "key": "launched",
+      "from": 983,
+      "to": 1031
+    },
+    {
+      "id": "l2",
+      "scene": "launch",
+      "text": "on November 19, 2026,",
+      "key": "November 19, 2026",
+      "from": 1040,
+      "to": 1103
+    },
+    {
+      "id": "l3",
+      "scene": "launch",
+      "text": "for PlayStation 5\nand Xbox Series X|S.",
+      "key": null,
+      "from": 1106,
+      "to": 1198
+    },
+    {
+      "id": "l4",
+      "scene": "launch",
+      "text": "PC wasn't part of that launch.",
+      "key": "wasn't",
+      "from": 1207,
+      "to": 1258
+    },
+    {
+      "id": "n1",
+      "scene": "numbers",
+      "text": "When GTA 6 launched, Take-Two estimated",
+      "key": "estimated",
+      "from": 1284,
+      "to": 1360
+    },
+    {
+      "id": "n2",
+      "scene": "numbers",
+      "text": "$3.79 billion in worldwide retail sales",
+      "key": "$3.79 billion",
+      "from": 1369,
+      "to": 1479
+    },
+    {
+      "id": "n3",
+      "scene": "numbers",
+      "text": "on day one.",
+      "key": "day one",
+      "from": 1488,
+      "to": 1511
+    },
+    {
+      "id": "n4",
+      "scene": "numbers",
+      "text": "The company called it",
+      "key": null,
+      "from": 1520,
+      "to": 1548
+    },
+    {
+      "id": "n5",
+      "scene": "numbers",
+      "text": "the biggest entertainment launch in history.",
+      "key": "biggest",
+      "from": 1557,
+      "to": 1616
+    },
+    {
+      "id": "n6",
+      "scene": "numbers",
+      "text": "And the wider Grand Theft Auto series",
+      "key": "series",
+      "from": 1625,
+      "to": 1679
+    },
+    {
+      "id": "n7",
+      "scene": "numbers",
+      "text": "has now sold nearly 480 million units.",
+      "key": "nearly 480 million",
+      "from": 1688,
+      "to": 1783
+    },
+    {
+      "id": "u1",
+      "scene": "success",
+      "text": "Downing Street called Rockstar Games",
+      "key": null,
+      "from": 1813,
+      "to": 1864
+    },
+    {
+      "id": "u2",
+      "scene": "success",
+      "text": "a British success story.",
+      "key": "British success story",
+      "from": 1873,
+      "to": 1910
+    },
+    {
+      "id": "u3",
+      "scene": "success",
+      "text": "The first GTA went to Parliament",
+      "key": "Parliament",
+      "from": 1919,
+      "to": 1971
+    },
+    {
+      "id": "u4",
+      "scene": "success",
+      "text": "as a problem.",
+      "key": "problem",
+      "from": 1980,
+      "to": 2004
+    },
+    {
+      "id": "u5",
+      "scene": "success",
+      "text": "Nearly thirty years later,",
+      "key": "thirty years",
+      "from": 2013,
+      "to": 2049
+    },
+    {
+      "id": "u6",
+      "scene": "success",
+      "text": "Britain was proud to claim it.",
+      "key": "proud",
+      "from": 2053,
+      "to": 2094
+    },
+    {
+      "id": "p1",
+      "scene": "payoff",
+      "text": "So when a clip says the map is twice as big,",
+      "key": "twice as big",
+      "from": 2128,
+      "to": 2189
+    },
+    {
+      "id": "p2",
+      "scene": "payoff",
+      "text": "or every building is enterable,",
+      "key": "enterable",
+      "from": 2193,
+      "to": 2237
+    },
+    {
+      "id": "p3",
+      "scene": "payoff",
+      "text": "ask one question:",
+      "key": null,
+      "from": 2241,
+      "to": 2271
+    },
+    {
+      "id": "p4",
+      "scene": "payoff",
+      "text": "where's the proof?",
+      "key": "proof",
+      "from": 2281,
+      "to": 2306
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "gta6-hype-vs-facts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "stills": "node scripts/stills.mjs",
+    "render": "remotion render src/index.ts GTA6DeepResearch out/gta6-deep-research.mp4 --codec=h264 --audio-codec=aac --audio-bitrate=192k --pixel-format=yuv420p --color-space=bt709 --crf=20 --concurrency=4",
+    "cover": "remotion still src/index.ts GTA6Cover out/cover.png",
+    "verify": "node scripts/verify.mjs out/gta6-deep-research.mp4",
+    "typecheck": "tsc --noEmit",
+    "voiceover": "python scripts/voiceover.py"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/oswald": "^5.3.0",
+    "@remotion/bundler": "^4.0.547",
+    "@remotion/captions": "^4.0.547",
+    "@remotion/cli": "^4.0.547",
+    "@remotion/fonts": "^4.0.547",
+    "@remotion/renderer": "^4.0.547",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "remotion": "^4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,38 @@
+GTA 6: HYPE VS FACTS — VOICEOVER RECORDING SCRIPT
+Composition: GTA6DeepResearch · 1080x1920 · 30 fps · 1,800 frames (60.0 s)
+
+No voiceover.wav was supplied, so the current render is a text-led draft with
+on-screen captions only. Record each block so it fits its window (times are
+hard scene boundaries; leave about 0.2 s of air at each end). Save the take as
+public/assets/voiceover.wav (48 kHz, mono or stereo) and the captions will be
+retimed to it.
+
+Delivery: calm, late-night documentary. Measured, not hype. Slight lift on the
+highlighted words.
+
+[01] THE HOOK — 00:00.0–00:06.0 (frames 0–180)
+Thirteen years after GTA 5, GTA 6 is finally here.
+But the story goes way beyond a return to Vice City.
+
+[02] THE SETTING — 00:06.0–00:16.0 (frames 180–480)
+Vice City is only part of the story.
+Rockstar sets the game in Leonida, and the conspiracy at its center stretches across the state.
+
+[03] THE CHARACTERS — 00:16.0–00:29.0 (frames 480–870)
+Jason and Lucia think they have an easy score.
+(beat) It goes wrong.    <- hard visual cut lands here, ~00:19.2 (frame 575)
+Suddenly they're caught in something much bigger, and the person each has to trust is the other.
+
+[04] THE 13-YEAR GAP — 00:29.0–00:41.0 (frames 870–1230)
+Here's what thirteen years actually means: the gap between two new mainline GTA games.
+It doesn't mean the franchise went quiet in between.
+
+[05] THE LAUNCH — 00:41.0–00:51.0 (frames 1230–1530)
+Rockstar launched GTA 6 on November nineteenth, twenty twenty-six,
+for PlayStation 5 and Xbox Series X and S.
+PC wasn't part of that launch.    <- on-screen "PC NOT PART OF LAUNCH" appears at ~00:48.2 (frame 1446)
+
+[06] THE PAYOFF — 00:51.0–01:00.0 (frames 1530–1800)
+So when a clip says the map is twice as big, or every building is enterable,
+ask one question: (beat) where's the proof?    <- music drop here, ~00:56.4 (frame 1692), if music is added
+(silence) End title holds 00:58.0–01:00.0 (frames 1740–1800).

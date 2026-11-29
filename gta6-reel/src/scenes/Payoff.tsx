@@ -3,17 +3,18 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import type { Caption } from "@remotion/captions";
 import { C, CLAMP, EASE_OUT, FONT_BODY, FONT_DISPLAY } from "../design";
 import { CaptionStamp } from "../remocn/caption-stamp";
-import { FACTS, SCENES, vo, voWord } from "../script";
+import { END_TITLE_AT, FACTS, sceneById, vo, voWord } from "../script";
 
-const FROM = SCENES[5].from;
+const SCENE = sceneById("payoff");
+const FROM = SCENE.from;
 
 const ms = (frames: number) => Math.round((frames / 30) * 1000);
 const PROOF_AT = vo("p4").from - FROM;
-const END_AT = 210; // title fully on screen from here: final 2 seconds (global 1740-1800)
-const END_FADE = 202;
+const END_AT = END_TITLE_AT - FROM; // title fully on screen from here to the last frame
+const END_FADE = END_AT - 10;
 
 const stampAt = (frame: number): Caption[] => [
-  { text: "UNVERIFIED", startMs: ms(frame), endMs: ms(260), timestampMs: ms(frame), confidence: 1 },
+  { text: "UNVERIFIED", startMs: ms(frame), endMs: ms(SCENE.to - SCENE.from), timestampMs: ms(frame), confidence: 1 },
 ];
 
 const RumorCard: React.FC<{ text: string; top: number; inAt: number; stamp: number; dim: number }> = ({ text, top, inAt, stamp, dim }) => {
@@ -69,7 +70,7 @@ export const Payoff: React.FC = () => {
           </div>
           <div style={{ marginTop: 34, width: 860 * endIn, height: 3, background: C.ivoryFaint }} />
           <div style={{ marginTop: 22, fontFamily: FONT_BODY, fontWeight: 500, fontSize: 28, letterSpacing: "0.04em", color: C.ivoryMuted }}>
-            Sources: Rockstar Games official launch and story info.
+            Sources: Rockstar Games · Take-Two (company estimates) · Downing Street spokesperson.
           </div>
         </div>
       </AbsoluteFill>

@@ -1,38 +1,68 @@
-GTA 6: HYPE VS FACTS — VOICEOVER RECORDING SCRIPT
-Composition: GTA6DeepResearch · 1080x1920 · 30 fps · 1,800 frames (60.0 s)
+GTA 6: HYPE VS FACTS — VOICEOVER SCRIPT
+Composition: GTA6DeepResearch · 1080x1920 · 30 fps · 2384 frames (79.5 s)
 
-The current render uses a male synthetic voice (Kokoro TTS, am_fenrir),
-generated locally from src/vo-plan.json at the user's request. Exact per-line
-frames are in src/vo-timing.json. To replace it with a human read, record each
-block so it fits its window (leave about 0.2 s of air at each end), save it as
-public/assets/voiceover.wav (48 kHz), and update the frames in vo-timing.json.
+The current render uses a male synthetic voice (Kokoro TTS, am_fenrir), read
+at 1.15x (hook at 1.2x), generated locally by scripts/voiceover.py from
+src/vo-plan.json. Scene lengths follow the narration. To replace it with a human
+read, record each line near the times below, save it as
+public/assets/voiceover.wav (48 kHz), and update the frames in src/vo-timing.json.
 
-Delivery: calm, late-night documentary. Measured, not hype. Slight lift on the
-highlighted words.
+Delivery: calm, late-night documentary, a little brisk. Measured, not hype.
+Numbers are said as company figures, not boasts.
 
 [01] THE HOOK — 00:00.0–00:06.0 (frames 0–180)
-Thirteen years after GTA 5, GTA 6 is finally here.
-But the story goes way beyond a return to Vice City.
+  00:00.3  Thirteen years after GTA 5,
+  00:02.1  GTA 6 is finally here.
+  00:03.9  But the story goes way beyond
+  00:05.5  a return to Vice City.
 
-[02] THE SETTING — 00:06.0–00:16.0 (frames 180–480)
-Vice City is only part of the story.
-Rockstar sets the game in Leonida, and the conspiracy at its center stretches across the state.
+[02] THE SETTING — 00:06.0–00:14.9 (frames 180–447)
+  00:06.9  Vice City is only part of the story.
+  00:09.1  Rockstar sets the game in Leonida,
+  00:11.0  and the conspiracy at its center
+  00:12.9  stretches across the state.
 
-[03] THE CHARACTERS — 00:16.0–00:29.0 (frames 480–870)
-Jason and Lucia think they have an easy score.
-(beat) It goes wrong.    <- hard visual cut lands here, ~00:19.2 (frame 575)
-Suddenly they're caught in something much bigger, and the person each has to trust is the other.
+[03] THE CHARACTERS — 00:14.9–00:24.0 (frames 447–720)
+  00:15.0  Jason and Lucia think they have an easy score.
+  00:17.7  It goes wrong.
+  00:18.8  Suddenly they're caught in something much bigger,
+  00:20.8  and the person each has to trust
+  00:22.5  is the other.
 
-[04] THE 13-YEAR GAP — 00:29.0–00:41.0 (frames 870–1230)
-Here's what thirteen years actually means: the gap between two new mainline GTA games.
-It doesn't mean the franchise went quiet in between.
+[04] THE 13-YEAR GAP — 00:24.0–00:32.6 (frames 720–979)
+  00:24.1  Here's what thirteen years actually means:
+  00:26.3  the gap between two new mainline GTA games.
+  00:29.2  It doesn't mean the franchise
+  00:30.8  went quiet in between.
 
-[05] THE LAUNCH — 00:41.0–00:51.0 (frames 1230–1530)
-Rockstar launched GTA 6 on November nineteenth, twenty twenty-six,
-for PlayStation 5 and Xbox Series X and S.
-PC wasn't part of that launch.    <- on-screen "PC NOT PART OF LAUNCH" appears at ~00:48.2 (frame 1446)
+[05] THE LAUNCH — 00:32.6–00:42.7 (frames 979–1280)
+  00:32.8  Rockstar launched GTA 6
+  00:34.7  on November 19, 2026,
+  00:36.9  for PlayStation 5 and Xbox Series X|S.
+  00:40.2  PC wasn't part of that launch.
 
-[06] THE PAYOFF — 00:51.0–01:00.0 (frames 1530–1800)
-So when a clip says the map is twice as big, or every building is enterable,
-ask one question: (beat) where's the proof?    <- music drop here, ~00:56.4 (frame 1692), if music is added
-(silence) End title holds 00:58.0–01:00.0 (frames 1740–1800).
+[06] THE PAYOFF IN NUMBERS — 00:42.7–01:00.3 (frames 1280–1809)
+  00:42.8  When GTA 6 launched, Take-Two estimated
+  00:45.6  $3.79 billion in worldwide retail sales
+  00:49.6  on day one.
+  00:50.7  The company called it
+  00:51.9  the biggest entertainment launch in history.
+  00:54.2  And the wider Grand Theft Auto series
+  00:56.3  has now sold nearly 480 million units.
+
+[07] THE SUCCESS STORY — 01:00.3–01:10.8 (frames 1809–2124)
+  01:00.4  Downing Street called Rockstar Games
+  01:02.4  a British success story.
+  01:04.0  The first GTA went to Parliament
+  01:06.0  as a problem.
+  01:07.1  Nearly thirty years later,
+  01:08.4  Britain was proud to claim it.
+
+[08] THE HYPE TEST — 01:10.8–01:19.5 (frames 2124–2384)
+  01:10.9  So when a clip says the map is twice as big,
+  01:13.1  or every building is enterable,
+  01:14.7  ask one question:
+  01:16.0  where's the proof?
+
+(silence) End title holds 01:17.3–01:19.5 (frames 2318–2384).
+Music drop on "where's the proof?" if licensed music is added.

@@ -1,65 +1,48 @@
 // GTA 6: Hype vs Facts. Project-specific script, facts and timing.
-// Every factual claim here is scoped to Rockstar's official launch and story
-// information. See out/sources.md. Do not add a PC date, map size or
+// Every factual claim here is scoped to Rockstar/Take-Two company information
+// and the attributed Downing Street quote. See out/sources.md. Do not add a PC date, map size or
 // speculative gameplay features.
 
 import voTiming from "./vo-timing.json";
 
-export type SceneId = "hook" | "setting" | "characters" | "gap" | "launch" | "payoff";
+export type SceneId = "hook" | "setting" | "characters" | "gap" | "launch" | "numbers" | "success" | "payoff";
 
 export interface Scene {
   id: SceneId;
   from: number; // inclusive
   to: number; // exclusive
   chapter: string;
-  vo: string;
 }
 
-// Scene boundaries are locked: 0, 180, 480, 870, 1230, 1530, 1800.
-export const SCENES: Scene[] = [
-  {
-    id: "hook",
-    from: 0,
-    to: 180,
-    chapter: "THE HOOK",
-    vo: "Thirteen years after GTA 5, GTA 6 is finally here. But the story goes way beyond a return to Vice City.",
-  },
-  {
-    id: "setting",
-    from: 180,
-    to: 480,
-    chapter: "THE SETTING",
-    vo: "Vice City is only part of the story. Rockstar sets the game in Leonida, and the conspiracy at its center stretches across the state.",
-  },
-  {
-    id: "characters",
-    from: 480,
-    to: 870,
-    chapter: "THE CHARACTERS",
-    vo: "Jason and Lucia think they have an easy score. It goes wrong. Suddenly they're caught in something much bigger, and the person each has to trust is the other.",
-  },
-  {
-    id: "gap",
-    from: 870,
-    to: 1230,
-    chapter: "THE 13-YEAR GAP",
-    vo: "Here's what thirteen years actually means: the gap between two new mainline GTA games. It doesn't mean the franchise went quiet in between.",
-  },
-  {
-    id: "launch",
-    from: 1230,
-    to: 1530,
-    chapter: "THE LAUNCH",
-    vo: "Rockstar launched GTA 6 on November nineteenth, twenty twenty-six, for PlayStation 5 and Xbox Series X and S. PC wasn't part of that launch.",
-  },
-  {
-    id: "payoff",
-    from: 1530,
-    to: 1800,
-    chapter: "THE PAYOFF",
-    vo: "So when a clip says the map is twice as big, or every building is enterable, ask one question: where's the proof?",
-  },
-];
+const CHAPTERS: Record<SceneId, string> = {
+  hook: "THE HOOK",
+  setting: "THE SETTING",
+  characters: "THE CHARACTERS",
+  gap: "THE 13-YEAR GAP",
+  launch: "THE LAUNCH",
+  numbers: "THE PAYOFF IN NUMBERS",
+  success: "THE SUCCESS STORY",
+  payoff: "THE HYPE TEST",
+};
+
+// Scene boundaries follow the narration (scripts/voiceover.py sizes each
+// scene to its voiceover, capped at 80 s). Narration text lives in src/vo-plan.json.
+export const SCENES: Scene[] = (voTiming.scenes as Array<{ id: SceneId; from: number; to: number }>).map((s) => ({
+  id: s.id,
+  from: s.from,
+  to: s.to,
+  chapter: CHAPTERS[s.id],
+}));
+
+export const TOTAL_FRAMES: number = voTiming.totalFrames;
+/** First frame the end title is fully on screen; it holds to the last frame. */
+export const END_TITLE_AT: number = TOTAL_FRAMES - voTiming.endTitleFrames;
+
+export function sceneById(id: SceneId): Scene {
+  const s = SCENES.find((x) => x.id === id);
+  if (!s) throw new Error(`No scene ${id}`);
+  return s;
+}
 
 export interface Cue {
   from: number;
@@ -96,11 +79,11 @@ export function voWord(id: string, word: string): number {
 }
 
 // A cue stays up until just before the next line, or ~0.8 s after its own
-// line ends when a silence follows. Nothing runs into the end title (1740).
+// line ends when a silence follows. Nothing runs into the end title.
 export const CUES: Cue[] = CHUNKS.map((c, i) => {
   const next = CHUNKS[i + 1];
   const hold = c.to + 24;
-  const to = Math.min(next ? next.from - 2 : 1738, hold, 1738);
+  const to = Math.min(next ? next.from - 2 : END_TITLE_AT - 12, hold, END_TITLE_AT - 12);
   return { from: Math.max(0, c.from - 2), to, text: c.text, key: c.key ?? undefined };
 });
 
@@ -113,4 +96,11 @@ export const FACTS = {
   setting: { state: "LEONIDA", city: "VICE CITY" },
   leads: ["JASON", "LUCIA"],
   rumors: ["THE MAP IS TWICE AS BIG", "EVERY BUILDING IS ENTERABLE"],
+  // Take-Two company estimate (press release, Nov 20, 2026): worldwide retail
+  // sales through Nov 19. A retail figure, NOT net revenue or profit.
+  dayOneRetail: "$3.79 BILLION",
+  // Take-Two investor update, Nov 9, 2026: Grand Theft Auto series, all games.
+  seriesUnits: "NEARLY 480 MILLION",
+  // Downing Street spokesperson on Rockstar Games (reported Nov 2026).
+  quote: "A BRITISH SUCCESS STORY",
 };

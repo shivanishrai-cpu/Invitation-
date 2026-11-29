@@ -1,9 +1,11 @@
 // Verify the rendered MP4 against the spec. Exits non-zero on any failure.
 import { execFileSync } from "node:child_process";
-import { existsSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 
 const file = process.argv[2] ?? "out/gta6-deep-research.mp4";
-const expect = { width: 1080, height: 1920, fps: 30, frames: 1800, codec: "h264" };
+const timing = JSON.parse(readFileSync(new URL("../src/vo-timing.json", import.meta.url)));
+const expect = { width: 1080, height: 1920, fps: 30, frames: timing.totalFrames, codec: "h264" };
+if (expect.frames > 2400) { console.error(`FAIL: timeline is ${expect.frames} frames, over the 80 s cap`); process.exit(1); }
 if (!existsSync(file)) { console.error(`FAIL: ${file} does not exist`); process.exit(1); }
 const probe = JSON.parse(execFileSync("ffprobe", ["-v", "error", "-count_frames", "-show_streams", "-show_format", "-of", "json", file]).toString());
 const v = probe.streams.find((s) => s.codec_type === "video");

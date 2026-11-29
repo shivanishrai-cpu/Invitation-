@@ -2,9 +2,9 @@ import type React from "react";
 import { AbsoluteFill, interpolate, Sequence, useCurrentFrame } from "remotion";
 import { C, CLAMP, EASE_IO, EASE_OUT, FONT_BODY, FONT_DISPLAY } from "../design";
 import { RulerScrub } from "../remocn/ruler-scrub";
-import { FACTS, SCENES, vo } from "../script";
+import { FACTS, sceneById, vo } from "../script";
 
-const FROM = SCENES[3].from;
+const FROM = sceneById("gap").from;
 
 const HANDOFF = 108; // ruler lands on 2026 during "thirteen years actually means", timeline follows
 const LX = 120;

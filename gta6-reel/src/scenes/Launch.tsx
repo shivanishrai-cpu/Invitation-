@@ -1,9 +1,9 @@
 import type React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { C, CLAMP, EASE_IO, EASE_OUT, FONT_BODY, FONT_DISPLAY } from "../design";
-import { FACTS, SCENES, vo } from "../script";
+import { FACTS, sceneById, vo } from "../script";
 
-const FROM = SCENES[4].from;
+const FROM = sceneById("launch").from;
 
 const PLATFORMS_AT = vo("l3").from - FROM;
 const PC_AT = vo("l4").from - FROM; // only while "PC wasn't part of that launch" is spoken

@@ -3,13 +3,15 @@
 import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition } from "@remotion/renderer";
 import { execFileSync } from "node:child_process";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
 const browserExecutable = process.env.REMOTION_BROWSER || undefined;
 const frames = process.argv.slice(2).map(Number);
-const list = frames.length ? frames : [0, 330, 760, 1120, 1480, 1660];
+// Default: the last frame before each scene ends (every beat fully built) plus frame 0.
+const timing = JSON.parse(readFileSync(path.join(root, "src/vo-timing.json")));
+const list = frames.length ? frames : [0, ...timing.scenes.map((s) => s.to - 3)];
 const outDir = path.join(root, "out", "stills");
 mkdirSync(outDir, { recursive: true });
 

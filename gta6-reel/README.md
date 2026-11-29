@@ -1,6 +1,8 @@
-# GTA 6: Hype vs Facts (60 s Instagram Reel)
+# GTA 6: Hype vs Facts (79.5 s Instagram Reel)
 
-Remotion project. Composition `GTA6DeepResearch`: 1080×1920, 30 fps, 1,800 frames. Scene boundaries are at frames 0 / 180 / 480 / 870 / 1230 / 1530 / 1800.
+Remotion project. Composition `GTA6DeepResearch`: 1080×1920, 30 fps, 2,384 frames (hard cap 2,400 = 80 s).
+
+Eight beats: hook, setting, characters, 13-year gap, launch, **payoff in numbers**, **success story**, hype test (end title). Scene lengths follow the narration: `scripts/voiceover.py` sizes each scene to its voiceover and writes the boundaries to `src/vo-timing.json`. Current boundaries are 0 / 180 / 447 / 720 / 979 / 1280 / 1809 / 2124 / 2384.
 
 - `src/script.ts`: VO, caption cues, scene table and the scoped facts. All GTA-specific content lives here.
 - `src/design.ts`: palette, fonts (local woff2 in `public/fonts`) and safe areas.
@@ -19,7 +21,7 @@ node scripts/verify.mjs out/gta6-deep-research.mp4
 ```
 
 ## Voiceover
-`public/assets/voiceover.wav` is a male synthetic voice (Kokoro TTS, voice `am_fenrir`, Apache-2.0, run locally on CPU), added at the user's request. Each caption phrase in `src/vo-plan.json` is one TTS clip. `scripts/voiceover.py` fits each scene at the slowest speed that fits its window (hook at 1.2×, everything else 1.0×; only the hook's last phrase runs ~0.8 s into scene 2). It then normalizes loudness to about -15 LUFS / -1.5 dBTP and writes `src/vo-timing.json`. Captions and visual hits (match cut, hard cut, TRUST line, PC line, stamps, "where's the proof?") read their frames from that file, so regenerating the voice keeps everything in sync.
+`public/assets/voiceover.wav` is a male synthetic voice (Kokoro TTS, voice `am_fenrir`, Apache-2.0, run locally on CPU), added at the user's request. Each caption phrase in `src/vo-plan.json` is one TTS clip. `scripts/voiceover.py` reads every line at a minimum of 1.15× ("a bit faster than normal"; the hook is 1.2× to fit its fixed 6 s window, and its last phrase runs ~0.8 s into scene 2), lays scenes back to back sized to their narration, and fails if the reel would exceed 80 s. It then normalizes loudness to about -15 LUFS / -1.5 dBTP and writes `src/vo-timing.json`. Captions and visual hits (match cut, hard cut, TRUST line, PC line, stamps, "where's the proof?") read their frames from that file, so regenerating the voice keeps everything in sync.
 
 To regenerate it (model files from the kokoro-onnx GitHub release `model-files-v1.0`):
 ```bash

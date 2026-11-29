@@ -1,7 +1,7 @@
 import type React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { C, CLAMP, EASE_OUT, FONT_BODY, SAFE, W } from "../design";
-import { CUES, SCENES } from "../script";
+import { CUES, END_TITLE_AT, SCENES, TOTAL_FRAMES } from "../script";
 
 /** Background layer: near-black plum with two slow, low glows. */
 export const Backdrop: React.FC<{ warm?: number }> = ({ warm = 0 }) => {
@@ -65,7 +65,7 @@ export const CaptionScrim: React.FC = () => (
 export const ChapterSlug: React.FC = () => {
   const f = useCurrentFrame();
   const i = SCENES.findIndex((s) => f >= s.from && f < s.to);
-  if (i < 0 || f >= 1728) return null; // end card holds clean
+  if (i < 0 || f >= END_TITLE_AT - 12) return null; // end card holds clean
   const s = SCENES[i];
   const local = f - s.from;
   const inP = interpolate(local, [4, 18], [0, 1], { ...CLAMP, easing: EASE_OUT });
@@ -104,10 +104,10 @@ export const ChapterSlug: React.FC = () => {
 /** Thin runtime progress rule under the slug. */
 export const ProgressRule: React.FC = () => {
   const f = useCurrentFrame();
-  if (f >= 1728) return null;
+  if (f >= END_TITLE_AT - 12) return null;
   return (
     <div style={{ position: "absolute", left: SAFE.left, top: SAFE.top, width: SAFE.right - SAFE.left, height: 2, background: C.ivoryGhost }}>
-      <div style={{ height: 2, width: `${(f / 1800) * 100}%`, background: C.orange, opacity: 0.8 }} />
+      <div style={{ height: 2, width: `${(f / TOTAL_FRAMES) * 100}%`, background: C.orange, opacity: 0.8 }} />
     </div>
   );
 };

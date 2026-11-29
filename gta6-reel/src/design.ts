@@ -33,7 +33,6 @@ for (const [family, file, weight] of FACES) {
 export const W = 1080;
 export const H = 1920;
 export const FPS = 30;
-export const DURATION = 1800;
 
 // Instagram Reel safe area. Top ~220px: header. Bottom ~420px: caption,
 // audio and profile row. Right ~140px: like/comment/share rail.

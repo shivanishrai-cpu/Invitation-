@@ -5,8 +5,10 @@ import { Characters } from "./scenes/Characters";
 import { Gap } from "./scenes/Gap";
 import { Hook, HookCoverTitle } from "./scenes/Hook";
 import { Launch } from "./scenes/Launch";
+import { Numbers } from "./scenes/Numbers";
 import { Payoff } from "./scenes/Payoff";
 import { Setting } from "./scenes/Setting";
+import { Success } from "./scenes/Success";
 import { SCENES, type SceneId } from "./script";
 
 const VIEW: Record<SceneId, React.FC> = {
@@ -15,6 +17,8 @@ const VIEW: Record<SceneId, React.FC> = {
   characters: Characters,
   gap: Gap,
   launch: Launch,
+  numbers: Numbers,
+  success: Success,
   payoff: Payoff,
 };
 

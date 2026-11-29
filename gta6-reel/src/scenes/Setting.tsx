@@ -2,9 +2,9 @@ import type React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { C, CLAMP, EASE_IO, EASE_OUT, FONT_BODY, FONT_DISPLAY } from "../design";
 import { makeSkyline, Palm, SkylineLayer, SunsetSky } from "../components/Skyline";
-import { FACTS, SCENES, vo, voWord } from "../script";
+import { FACTS, sceneById, vo, voWord } from "../script";
 
-const FROM = SCENES[1].from;
+const FROM = sceneById("setting").from;
 
 const far = makeSkyline("set-far", 1080, 160, 330, 36, 80);
 const mid = makeSkyline("set-mid", 1080, 120, 400, 46, 110);

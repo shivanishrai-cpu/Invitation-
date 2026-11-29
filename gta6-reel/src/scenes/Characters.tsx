@@ -1,9 +1,9 @@
 import type React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, CLAMP, EASE_IO, EASE_OUT, FONT_BODY, FONT_DISPLAY } from "../design";
-import { FACTS, SCENES, vo, voWord } from "../script";
+import { FACTS, sceneById, vo, voWord } from "../script";
 
-const FROM = SCENES[2].from;
+const FROM = sceneById("characters").from;
 
 const CUT = vo("c2").from - FROM; // hard cut on "It goes wrong."
 const CARD_W = 400;
